@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="450.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="appcontrolescolarfx.controlador.FXMLFormularioProfesorController">
+
+    <children>
+        <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <!-- HEADER (coherente con Principal) -->
+            <top>
+                <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="12.0" style="-fx-background-color: #257011; -fx-padding: 0 18 0 18;">
+                    <children>
+                        <Label text="Informacion de Profesor" textFill="WHITE">
+                            <font><Font size="20.0" /></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+            </top>
+
+            <!-- CONTENIDO: tarjeta compacta -->
+            <center>
+                <StackPane style="-fx-padding: 18;">
+                    <children>
+                        <VBox maxWidth="600.0" spacing="16.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18;">
+                            <effect>
+                                <DropShadow offsetY="2.0" radius="14.0">
+                                    <color>
+                                        <Color blue="0.0" green="0.0" opacity="0.18" red="0.0" />
+                                    </color>
+                                </DropShadow>
+                            </effect>
+                            <children>
+
+                                <!-- Grid 2 columnas para evitar “estirar” -->
+                                <GridPane hgap="14.0" vgap="12.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50.0" />
+                                        <ColumnConstraints percentWidth="50.0" />
+                                    </columnConstraints>
+   <children>
+   
+                                       <!-- Fila 0 -->
+                                       <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                           <children>
+                                               <Label text="No. de personal">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <TextField fx:id="tfNumPersonal" promptText="P000" GridPane.hgrow="ALWAYS" />
+                                           </children>
+                                       </VBox>
+   
+                                       <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                           <children>
+                                               <Label text="Rol en el Sistema">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <ComboBox fx:id="cbRol" prefWidth="Infinity" />
+                                           </children>
+                                       </VBox>
+   
+                                       <!-- Fila 1 -->
+                                       <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                           <children>
+                                               <Label text="Nombre">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <TextField fx:id="tfNombre" promptText="Mario" GridPane.hgrow="ALWAYS" />
+                                           </children>
+                                       </VBox>
+   
+                                       <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                           <children>
+                                               <Label text="Apellido Paterno">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <TextField fx:id="tfApellidoPaterno" promptText="Lozano" GridPane.hgrow="ALWAYS" />
+                                           </children>
+                                       </VBox>
+   
+                                       <!-- Fila 2 -->
+                                       <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                           <children>
+                                               <Label text="Apellido Materno">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <TextField fx:id="tfApellidoMaterno" promptText="López" GridPane.hgrow="ALWAYS" />
+                                           </children>
+                                       </VBox>
+   
+                                       <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                           <children>
+                                               <Label text="Contraseña de Acceso">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <PasswordField fx:id="pfContrasena" promptText="........" GridPane.hgrow="ALWAYS" />
+                                           </children>
+                                       </VBox>
+   
+                                       <!-- Fila 3 -->
+                                       <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                           <children>
+                                               <Label text="Fecha de Nacimiento">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <DatePicker fx:id="dpFechaNac" promptText="dd/mm/yy" />
+                                           </children>
+                                       </VBox>
+   
+                                       <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                           <children>
+                                               <Label text="Fecha de Contratación">
+                                                   <font>
+                                          <Font size="12.0" />
+                                       </font>
+                                               </Label>
+                                               <DatePicker fx:id="dpFechaContratacion" promptText="dd/mm/yy" />
+                                           </children>
+                                       </VBox>
+   </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+
+                                </GridPane>
+
+                                <!-- Botonera alineada a la derecha -->
+                                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#clicbtnCancelar" style="-fx-background-color: rgba(0,0,0,0.06);                                                        -fx-text-fill: #333333; -fx-background-radius: 8;                                                        -fx-padding: 8 14; -fx-font-size: 14;" text="Cancelar" />
+                                        <Button defaultButton="true" mnemonicParsing="false" onAction="#clicbtnGuardar" style="-fx-background-color: #257011; -fx-text-fill: white;                                                        -fx-background-radius: 8; -fx-padding: 8 14; -fx-font-size: 14;" text="Guardar" />
+                                    </children>
+                                </HBox>
+
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+            </center>
+
+            <!-- FOOTER sutil (opcional) -->
+            <bottom>
+                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 8 16 12 16;">
+                    <children>
+                        <Label opacity="0.6" text="Módulo de Profesores" />
+                    </children>
+                </HBox>
+            </bottom>
+
+        </BorderPane>
+    </children>
+</AnchorPane>

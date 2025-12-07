@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="450.0" prefWidth="650.0"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="appcontrolescolarfx.controlador.FXMLPrincipalController">
+
+    <children>
+        <!-- Contenedor principal responsivo -->
+        <BorderPane AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+
+            <!-- HEADER -->
+            <top>
+                <HBox spacing="12.0" alignment="CENTER_LEFT"
+                      prefHeight="80.0"
+                      style="-fx-background-color: #257011; -fx-padding: 0 18 0 18;">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#clicCerrarSesion" text="Cerrar Sesion"
+                                style="-fx-background-color: rgba(255,255,255,0.15);
+                                       -fx-text-fill: white; -fx-background-radius: 8;
+                                       -fx-padding: 8 14; -fx-font-size: 14;">
+                            <font><Font size="17.0"/></font>
+                        </Button>
+
+                        <!-- Empuja el rol a la derecha -->
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="lbRol" text="Rol: " textFill="WHITE">
+                            <font><Font size="18.0"/></font>
+                        </Label>
+                    </children>
+                </HBox>
+            </top>
+
+            <!-- CONTENIDO -->
+            <center>
+                <VBox spacing="18.0" alignment="TOP_LEFT"
+                      style="-fx-padding: 20;">
+                    <children>
+
+                        <!-- Tarjeta de bienvenida -->
+                        <VBox spacing="8.0"
+                              style="-fx-background-color: white; -fx-background-radius: 12;
+                                     -fx-padding: 16;">
+                            <effect>
+                                <DropShadow radius="14.0" offsetY="2.0">
+                                    <color>
+                                        <Color red="0.0" green="0.0" blue="0.0" opacity="0.18"/>
+                                    </color>
+                                </DropShadow>
+                            </effect>
+                            <children>
+                                <Label text="Bienvenido(a)">
+                                    <font><Font size="20.0"/></font>
+                                </Label>
+
+                                <Label fx:id="lbNombre" text="(Nombre)">
+                                    <font><Font size="20.0"/></font>
+                                </Label>
+
+                                <Label fx:id="lbNumeroPersonal" text="(NumPersonal)">
+                                    <font><Font size="16.0"/></font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Acciones principales (botones grandes) -->
+                        <FlowPane hgap="14.0" vgap="14.0" prefWrapLength="600.0">
+                            <children>
+                                <Button onAction="#clicIrAdminProfesores" text="Administracion de Profesores"
+                                        prefWidth="280.0" prefHeight="60.0"
+                                        style="-fx-background-color: #2e7d32; -fx-text-fill: white;
+                                               -fx-font-size: 15px; -fx-background-radius: 10;">
+                                    <font><Font size="17.0"/></font>
+                                </Button>
+
+                                <Button onAction="#clicIrAdminAlumnos" text="Administracion de Alumnos"
+                                        prefWidth="280.0" prefHeight="60.0"
+                                        style="-fx-background-color: #1565c0; -fx-text-fill: white;
+                                               -fx-font-size: 15px; -fx-background-radius: 10;">
+                                    <font><Font size="17.0"/></font>
+                                </Button>
+
+                                <Button onAction="#clicIrAdminCarreras" text="Administracion de Carreras"
+                                        prefWidth="280.0" prefHeight="60.0"
+                                        style="-fx-background-color: #6a1b9a; -fx-text-fill: white;
+                                               -fx-font-size: 15px; -fx-background-radius: 10;">
+                                    <font><Font size="17.0"/></font>
+                                </Button>
+                            </children>
+                        </FlowPane>
+
+                    </children>
+                </VBox>
+            </center>
+
+            <!-- FOOTER opcional (sutil) -->
+            <bottom>
+                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 8 16 12 16;">
+                    <children>
+                        <Label text="Sistema de administración escolar" opacity="0.6"/>
+                    </children>
+                </HBox>
+            </bottom>
+
+        </BorderPane>
+    </children>
+</AnchorPane>

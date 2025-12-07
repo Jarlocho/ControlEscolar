@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="586.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="appcontrolescolarfx.controlador.FXMLInicioSesionController">
+    <children>
+
+        <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <!-- LADO IZQUIERDO: fondo claro para destacar el logo -->
+            <left>
+                <StackPane prefWidth="275.0" style="-fx-background-color:                                    linear-gradient(to bottom, #f7fbff, #ffffff);">
+                    <children>
+                        <VBox alignment="CENTER" spacing="10.0" style="-fx-padding: 20;">
+                            <children>
+                                <ImageView fitHeight="220.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <!-- MISMA RUTA DE IMAGEN -->
+                                        <Image url="@../recurso/Logo_de_la_BUAP.svg.png" />
+                                    </image>
+                                    <!-- Sombra sutil para separar del fondo claro -->
+                                    <effect>
+                                        <DropShadow color="#00000033" offsetY="2.0" radius="12.0" />
+                                    </effect>
+                                </ImageView>
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+            </left>
+
+            <!-- LADO DERECHO: tarjeta con el formulario (sin cambios funcionales) -->
+            <center>
+                <StackPane prefHeight="400.0" prefWidth="303.0" style="-fx-padding: 18;">
+                    <children>
+                        <VBox maxWidth="275.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18;">
+                            <effect>
+                                <DropShadow offsetY="2.0" radius="14.0">
+                                    <color>
+                                        <Color blue="0.0" green="0.0" opacity="0.18" red="0.0" />
+                                    </color>
+                                </DropShadow>
+                            </effect>
+                            <children>
+
+                                <Label text="Bienvenido(a)">
+                                    <font><Font size="22.0" /></font>
+                                </Label>
+
+                                <Label text="Para inciar sesion ingresa tu número de personal y contraseña" textAlignment="CENTER" wrapText="true" />
+
+                                <Label text="Número de personal" wrapText="true">
+                                    <font><Font size="11.0" /></font>
+                                </Label>
+                                <TextField fx:id="tfNumpersonal" prefHeight="31.0" promptText="Usuario" />
+
+                                <Label fx:id="lbErrorNumPersonal" textFill="RED">
+                                    <font><Font size="9.0" /></font>
+                                </Label>
+
+                                <Label text="Contraseña" wrapText="true">
+                                    <font><Font size="11.0" /></font>
+                                </Label>
+                                <TextField fx:id="pfPassword" prefHeight="31.0" promptText="......." />
+
+                                <Label fx:id="lbErrorPasword" textFill="RED">
+                                    <font><Font size="9.0" /></font>
+                                </Label>
+
+                                <Button defaultButton="true" maxWidth="Infinity" onAction="#clicIngresar" style="-fx-background-color: #257011; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 14;" text="Ingresar">
+                                    <font><Font size="14.0" /></font>
+                                </Button>
+
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+            </center>
+
+        </BorderPane>
+
+    </children>
+</AnchorPane>

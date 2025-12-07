@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="470.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="appcontrolescolarfx.controlador.FXMLAdminProfesorController">
+
+    <children>
+        <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <!-- HEADER -->
+            <top>
+                <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="12.0" style="-fx-background-color: #257011; -fx-padding: 0 18 0 18;">
+                    <children>
+                        <Label text="Administración de Profesores" textFill="WHITE">
+                            <font><Font size="20.0" /></font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnVolver" mnemonicParsing="false" onAction="#clicVolver" style="-fx-background-color: rgba(255,255,255,0.15);                                        -fx-text-fill: white; -fx-background-radius: 8;                                        -fx-padding: 8 14; -fx-font-size: 14;" text="Volver" />
+                    </children>
+                </HBox>
+            </top>
+
+            <!-- CONTENIDO (tarjeta) -->
+            <center>
+                <StackPane style="-fx-padding: 18;">
+                    <children>
+                        <VBox maxWidth="1060.0" spacing="14.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 16;">
+                            <effect>
+                                <DropShadow offsetY="2.0" radius="14.0">
+                                    <color>
+                                        <Color blue="0.0" green="0.0" opacity="0.18" red="0.0" />
+                                    </color>
+                                </DropShadow>
+                            </effect>
+                            <children>
+
+                                <!-- Búsqueda + acciones -->
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="tfBuscar" prefHeight="31.0" promptText="Buscar profesor" HBox.hgrow="ALWAYS" />
+                                        <Button mnemonicParsing="false" onAction="#clicIrRegistrarProfesores" style="-fx-background-color: #257011; -fx-text-fill: white;                                                        -fx-background-radius: 8; -fx-padding: 8 14; -fx-font-size: 14;" text="Registrar" />
+                                        <Button mnemonicParsing="false" onAction="#clicIrModificarProfesores" style="-fx-background-color: #1565c0; -fx-text-fill: white;                                                        -fx-background-radius: 8; -fx-padding: 8 14; -fx-font-size: 14;" text="Modificar" />
+                                        <Button mnemonicParsing="false" onAction="#clicIrEliminarProfesores" style="-fx-background-color: #6a1b9a; -fx-text-fill: white;                                                        -fx-background-radius: 8; -fx-padding: 8 14; -fx-font-size: 14;" text="Eliminar" />
+                                    </children>
+                                </HBox>
+
+                                <!-- Tabla: SIN estilos -->
+                                <TableView fx:id="tvProfesores" prefHeight="320.0" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colNoPersonal" prefWidth="160.0" text="No. de Personal" />
+                                        <TableColumn fx:id="colApPaterno" prefWidth="170.0" text="Apellido Paterno" />
+                                        <TableColumn fx:id="colApMaterno" prefWidth="170.0" text="Apellido Materno" />
+                                        <TableColumn fx:id="colNombre" prefWidth="220.0" text="Nombre" />
+                                        <TableColumn fx:id="colFechaContratacion" prefWidth="210.0" text="Fecha de Contratación" />
+                                        <TableColumn fx:id="colRol" prefWidth="130.0" text="Rol" />
+                                    </columns>
+                                </TableView>
+
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+            </center>
+
+            <!-- FOOTER -->
+            <bottom>
+                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 8 16 12 16;">
+                    <children>
+                        <Label opacity="0.6" text="Catálogo de profesores" />
+                    </children>
+                </HBox>
+            </bottom>
+
+        </BorderPane>
+    </children>
+</AnchorPane>
